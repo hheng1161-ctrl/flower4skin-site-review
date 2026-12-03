@@ -1,0 +1,55 @@
+/* DS-D2-030：內容區響應式收合
+   背景：13 條主路由的內容使用 `.grid-cols-12` + `col-span-N`（Stitch 匯出時的 12 欄格線），
+   在 <1024px 時 11 個 gap 就把可用寬度吃光，導致水平溢出。
+   本檔只做「欄數收合」，不改任何顏色、字體、間距或元件外觀。
+   不修改凍結的 app.css；以更高特異度覆寫 utility。 */
+
+@media (max-width: 1023px) {
+  .grid.grid-cols-12 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid.grid-cols-12 > * {
+    grid-column: span 1 / span 1;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .grid.grid-cols-12 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .grid.grid-cols-12 > * {
+    grid-column: span 1 / span 1;
+    min-width: 0;
+  }
+  /* 內容區避免長字串撐破版面 */
+  .grid.grid-cols-12 > *,
+  .grid.grid-cols-12 > * * {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 767px) {
+  /* 固定寬度元件在窄螢幕不得超出容器 */
+  .w-72, .w-80, .w-96, .w-64, .w-56 { max-width: 100%; }
+  img, svg, video, canvas { max-width: 100%; }
+}
+
+@media (max-width: 767px) {
+  /* 固定寬度的分享／下載卡與其外層橫向排列：改為可換行並貼齊容器 */
+  .relative.w-72 { width: 100%; max-width: 100%; }
+  .flex.items-center.gap-gutter-lg { flex-wrap: wrap; }
+  .flex.items-center.gap-gutter-md { flex-wrap: wrap; }
+}
+
+@media (max-width: 767px) {
+  /* 320px 時個別 inline-flex 按鈕（含 px-6）仍會超出 5px，統一收在容器內 */
+  .inline-flex { max-width: 100%; }
+  .acs-btn { max-width: 100%; }
+}
+
+@media (max-width: 359px) {
+  /* 320px 是最窄指定視口；橫向 padding 收一級即可容納 CTA */
+  .px-6 { padding-left: 1rem; padding-right: 1rem; }
+}

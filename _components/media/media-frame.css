@@ -1,0 +1,59 @@
+/* ACS 共用圖片容器 v0.2｜E-6 四態＋CLS 防護
+   DS-D2-018 十二條對應註解見 index.html */
+
+.acs-media{
+  position:relative; display:block; width:100%; margin:0; overflow:hidden;
+  border-radius:12px; background:#EAEFE8;
+  /* 9) 固定容器比例：載入前後高度不變 */
+  aspect-ratio: var(--acs-ratio, 4 / 3);
+  contain: layout paint;
+}
+/* GM-F4S-001 v0.2.1 第 3 條：基礎規則採 :where() 零權重（0,0,0），
+   讓頁面層 utility 可以覆寫；若寫成 `:where(.acs-media) img` 仍為 0,0,1，
+   無法被單一 class utility 覆寫，故改為 `:where(.acs-media img)`。 */
+:where(.acs-media img){ display:block; width:100%; height:100%;
+  object-fit: cover; object-position: var(--acs-focus, 50% 50%);
+  transition: opacity .25s ease; }
+
+/* GM-F4S-001 第 4 條：商品 contain。基礎規則已零權重，本品質以 0,2,1
+   即可勝出任何單一 class utility（0,1,0），故不需 !important。 */
+.acs-media.acs-media--product > img{ object-fit: contain; padding:6%; }
+
+/* 四態：loaded / loading / empty / error
+   無 JS 時無 data-state → 圖片正常顯示、佔位層隱藏（6/5 條） */
+.acs-media[data-state="loading"] > img,
+.acs-media[data-state="empty"]   > img{ opacity:0; }
+/* DS-D2-019 保留驗收「資訊圖片失效後的無障礙名稱」：
+   error 態原本用 visibility:hidden，會把 img 從無障礙樹整個移除，
+   螢幕閱讀器在該位置得不到任何名稱；改用 opacity:0 保留 alt 作為可存取名稱。 */
+.acs-media[data-state="error"]   > img{ opacity:0; }
+
+.acs-media__ph{
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:4px; padding:12px;
+  background:#EAEFE8 url("brand-fallback.svg") center/cover no-repeat;
+  color:#6C7F68; text-align:center;
+  font:600 13px/1.5 "Noto Sans TC",-apple-system,sans-serif;
+  opacity:0; pointer-events:none; transition:opacity .25s ease;
+}
+.acs-media__ph small{ display:block; font-weight:400; font-size:11px; color:#93A48F; }
+
+.acs-media[data-state="empty"] .acs-media__ph,
+.acs-media[data-state="error"] .acs-media__ph{ opacity:1; }
+.acs-media[data-state="error"] .acs-media__ph small::after{ content:"（暫時無法載入）"; }
+
+.acs-media--1x1{ --acs-ratio:1/1 } .acs-media--4x3{ --acs-ratio:4/3 }
+.acs-media--3x2{ --acs-ratio:3/2 } .acs-media--8x5{ --acs-ratio:8/5 }
+.acs-media--16x9{ --acs-ratio:16/9 } .acs-media--16x10{ --acs-ratio:16/10 }
+.acs-media--3x4{ --acs-ratio:3/4 }
+
+@media (max-width: 768px){
+  .acs-media--hero{ --acs-ratio: 4 / 3; }
+}
+/* 6) prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce){
+  .acs-media__ph, .acs-media > img{ transition:none !important; }
+}
+
+/* 工程測試圖專用框（與品牌備援圖區分） */
+.acs-media--engineer .acs-media__ph{ background-image:none; background:#F4F1EA; }

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" preserveAspectRatio="none" role="img" aria-label="品牌備援圖">
+  <defs>
+    <linearGradient id="bf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F1F4EE"/><stop offset="100%" stop-color="#DFE7DA"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bf)"/>
+  <g fill="none" stroke="#B9C8B2" stroke-width="2">
+    <circle cx="400" cy="268" r="74"/>
+    <path d="M400 194 v148 M326 268 h148" stroke-dasharray="6 10" opacity=".55"/>
+  </g>
+  <g fill="#8FA187">
+    <circle cx="400" cy="268" r="7"/>
+    <circle cx="400" cy="230" r="5" opacity=".7"/>
+    <circle cx="434" cy="268" r="5" opacity=".7"/>
+    <circle cx="400" cy="306" r="5" opacity=".7"/>
+    <circle cx="366" cy="268" r="5" opacity=".7"/>
+  </g>
+  <text x="400" y="392" text-anchor="middle" font-family="'Noto Serif TC',serif" font-size="22" fill="#7E9078">FLOWER 4SKIN</text>
+  <text x="400" y="420" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-size="13" fill="#9AAB96">圖片準備中</text>
+</svg>

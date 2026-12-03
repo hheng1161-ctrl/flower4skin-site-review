@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="zh-Hant" class="scroll-smooth"><head>
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>七脈輪28題互動問答 | FLOWER 4SKIN – Contemporary Aromatherapy</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&amp;family=Noto+Sans+TC:wght@400;500&amp;family=Noto+Serif+TC:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .font-display, .font-headline {
+      font-family: "Crimson Pro", "Noto Serif TC", serif;
+    }
+    .font-body, .font-title, .font-label {
+      font-family: "Commissioner", "Noto Sans TC", sans-serif;
+    }
+  </style>
+  <link rel="stylesheet" href="../../_assets/css/app.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-sage-tint selection:text-deep-forest-green">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Focused Task Flow Header (Back to Intro + Brand + Restart) -->
+    <header class="sticky top-0 z-40 bg-warm-ivory/95 border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-10 h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../index.html" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">返回探索介紹</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-pink shrink-0" aria-hidden="true"></span>
+          <span class="font-display text-headline-md tracking-tight text-rose-pink" data-design-text-token="headline-md">FLOWER 4SKIN</span>
+        </div>
+
+        <button id="restart-btn" type="button" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary font-body text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          <span data-design-text-token="label-lg">重新開始</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Quiz Workspace -->
+    <main class="flex-1 bg-light-surface py-16">
+      <div class="max-w-3xl mx-auto px-10 flex flex-col gap-gutter-xl">
+
+        <!-- Progress Indicator -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-display italic text-title-md text-forest-muted" data-design-text-token="title-md">Seven Chakra Scent Discovery</span>
+            <span id="progress-label" class="font-mono text-mono-sm text-deep-forest-green tabular-nums" data-design-text-token="mono-sm">
+              第 1 題 / 共 28 題
+            </span>
+          </div>
+          <div class="w-full h-2 bg-light-surface-container rounded-full overflow-hidden" role="progressbar" aria-valuemin="1" aria-valuemax="28" aria-valuenow="1" id="progress-bar-wrap">
+            <div id="progress-bar" class="h-full bg-deep-forest-green rounded-full transition-all duration-state-change ease-state-change" style="width: 3.57%;"></div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <section class="bg-light-surface-container-low rounded-sm border border-light-outline-variant p-12 flex flex-col gap-gutter-xl">
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span id="question-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm" data-design-text-token="label-sm">
+                第 1 題 / 共 28 題
+              </span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                請依直覺選擇最貼近您日常感受的選項
+              </span>
+            </div>
+
+            <h1 id="question-title" class="font-display text-headline-lg text-light-on-surface text-balance pt-2" data-design-text-token="headline-lg">
+              正在載入題目…
+            </h1>
+
+            <p id="question-helper" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              請依直覺點選最貼近日常感受的選項（文化生活風格體驗，非醫療診斷）。
+            </p>
+          </div>
+
+          <!-- Accessible Answer Selection (Radio Group) -->
+          <div id="options-group" role="radiogroup" aria-labelledby="question-title" class="flex flex-col gap-gutter-md">
+            <!-- 選項由題庫動態產生（_assets/js/chakra-bank.js） -->
+          </div>
+
+          <!-- Navigation Controls: Previous & Next -->
+          <div class="pt-6 border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <button id="prev-btn" type="button" disabled class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-body text-label-lg transition-colors duration-state-change ease-state-change hover:border-light-primary hover:text-light-primary disabled:bg-light-surface-container disabled:text-light-on-surface-variant disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-lg">上一題</span>
+            </button>
+
+            <div class="flex items-center gap-gutter-md">
+              <span id="selection-hint" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                請選擇一個選項以繼續
+              </span>
+
+              <button id="next-btn" type="button" disabled class="inline-flex items-center justify-center gap-gutter-sm px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-forest-tint disabled:bg-light-surface-container disabled:text-light-on-surface-variant disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span id="next-btn-label" data-design-text-token="label-lg">下一題</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Non-Diagnostic Cultural Notice -->
+        <div class="flex items-center justify-between gap-gutter-lg px-2 text-light-on-surface-variant">
+          <p class="font-body text-body-sm" data-design-text-token="body-sm">
+            文化與生活風格探索體驗，非醫療或心理診斷工具。
+          </p>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- DS-D2-021：題庫與計分資料來自既有 chakra.js（原樣搬運，見 _assets/js/chakra-bank.js） -->
+  <script src="../../_assets/js/chakra-bank.js"></script>
+  <script>
+    (function () {
+      /**
+       * 題庫資料來源：既有 chakra.js（未修改）。
+       * CHAKRAS / QUESTIONS / SCALE / SHOP_BASE 四段以原文切片搬運，
+       * 題目、脈輪分類、計分公式與權重一律不變。
+       */
+      var BANK = window.AcsChakra;
+      var TOTAL_QUESTIONS = BANK.BANK_SIZE;
+      var QUESTION_BANK = BANK.QUESTIONS.map(function (pair, i) {
+        var chakra = BANK.byKey(pair[0]);
+        return {
+          id: i + 1,
+          chakra: chakra,
+          badge: chakra.name + ' ・ ' + chakra.gist,
+          prompt: pair[1],
+          helper: '',
+          options: BANK.SCALE.map(function (label, k) {
+            return { id: String(k + 1), label: label, value: k + 1 };
+          })
+        };
+      });
+
+      var currentIndex = 0;
+      var answers = {};
+
+      var progressLabel = document.getElementById('progress-label');
+      var progressBarWrap = document.getElementById('progress-bar-wrap');
+      var progressBar = document.getElementById('progress-bar');
+      var questionBadge = document.getElementById('question-badge');
+      var questionTitle = document.getElementById('question-title');
+      var questionHelper = document.getElementById('question-helper');
+      var optionsGroup = document.getElementById('options-group');
+      var prevBtn = document.getElementById('prev-btn');
+      var nextBtn = document.getElementById('next-btn');
+      var nextBtnLabel = document.getElementById('next-btn-label');
+      var selectionHint = document.getElementById('selection-hint');
+      var restartBtn = document.getElementById('restart-btn');
+
+      // DS-D2-020 FIX-01：結果頁導向修正。
+      // 目標為正式路由 /scent/result/，以相對路徑表示（GitHub Pages 子目錄相容）。
+      var RESULT_PATH = '../result/';
+
+      // DS-D2-021：改以本機暫存傳遞作答，結果頁網址不含作答紀錄。
+      // 存的是 1~5 的作答值（與 chakra.js 同一組分數），並附題庫版本與完整性簽章。
+      function collectAnswers() {
+        var out = [];
+        for (var i = 0; i < TOTAL_QUESTIONS; i++) {
+          out.push(answers[i + 1]);
+        }
+        return out;
+      }
+
+      function goToResult() {
+        var payload = collectAnswers();
+        var how = BANK.save(payload);
+        if (!how) {
+          // 本機暫存完全不可用：留在問答頁並明確告知，不假裝已產生結果
+          selectionHint.textContent = '此瀏覽器無法暫存作答，請允許網站儲存資料後再試一次。';
+          selectionHint.setAttribute('data-storage', 'unavailable');
+          return;
+        }
+        window.location.href = RESULT_PATH;
+      }
+
+      function renderQuestion() {
+        var q = QUESTION_BANK[currentIndex];
+        var selected = answers[q.id] || null;
+        var pct = Math.round(((currentIndex + 1) / TOTAL_QUESTIONS) * 100);
+
+        progressLabel.textContent = '第 ' + (currentIndex + 1) + ' 題 / 共 ' + TOTAL_QUESTIONS + ' 題';
+        progressBarWrap.setAttribute('aria-valuenow', String(currentIndex + 1));
+        progressBar.style.width = pct + '%';
+
+        questionBadge.textContent = q.badge;
+        questionTitle.textContent = q.prompt;
+        questionHelper.textContent = q.helper;
+
+        optionsGroup.innerHTML = '';
+        q.options.forEach(function (opt, idx) {
+          var isSelected = selected === opt.value;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+          btn.setAttribute('data-option-id', opt.id);
+          btn.className = isSelected
+            ? 'w-full text-left p-5 rounded-sm border-2 border-deep-forest-green bg-sage-tint/40 flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-forest-green'
+            : 'w-full text-left p-5 rounded-sm border border-light-outline-variant bg-light-surface hover:border-light-primary flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep-forest-green';
+
+          var left = document.createElement('span');
+          left.className = 'flex items-center gap-gutter-md';
+
+          var keyCap = document.createElement('span');
+          keyCap.className = isSelected
+            ? 'w-7 h-7 rounded-full bg-deep-forest-green text-warm-ivory font-mono text-mono-sm inline-flex items-center justify-center shrink-0'
+            : 'w-7 h-7 rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm inline-flex items-center justify-center shrink-0';
+          keyCap.textContent = opt.id;
+
+          var textSpan = document.createElement('span');
+          textSpan.className = 'font-body text-body-lg text-light-on-surface';
+          textSpan.textContent = opt.label;
+
+          left.appendChild(keyCap);
+          left.appendChild(textSpan);
+
+          var checkIcon = document.createElement('span');
+          checkIcon.className = isSelected
+            ? 'material-symbols-outlined text-[22px] text-deep-forest-green shrink-0'
+            : 'material-symbols-outlined text-[22px] text-light-outline-variant shrink-0';
+          checkIcon.setAttribute('aria-hidden', 'true');
+          checkIcon.textContent = isSelected ? 'check_circle' : 'radio_button_unchecked';
+
+          btn.appendChild(left);
+          btn.appendChild(checkIcon);
+
+          btn.addEventListener('click', function () {
+            answers[q.id] = opt.value;
+            renderQuestion();
+          });
+
+          btn.addEventListener('keydown', function (e) {
+            var radios = optionsGroup.querySelectorAll('[role="radio"]');
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+              e.preventDefault();
+              radios[(idx + 1) % radios.length].focus();
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+              e.preventDefault();
+              radios[(idx - 1 + radios.length) % radios.length].focus();
+            }
+          });
+
+          optionsGroup.appendChild(btn);
+        });
+
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = !selected;
+        nextBtnLabel.textContent = currentIndex === TOTAL_QUESTIONS - 1 ? '查看探索結果' : '下一題';
+        selectionHint.textContent = selected
+          ? '已選擇：' + q.options[selected - 1].label
+          : '請選擇一個選項以繼續';
+      }
+
+      prevBtn.addEventListener('click', function () {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+        }
+      });
+
+      nextBtn.addEventListener('click', function () {
+        var q = QUESTION_BANK[currentIndex];
+        if (!answers[q.id]) return;
+        if (currentIndex < TOTAL_QUESTIONS - 1) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          goToResult();
+        }
+      });
+
+      restartBtn.addEventListener('click', function () {
+        answers = {};
+        currentIndex = 0;
+        BANK.clear();          // 重啟探索時清除本次暫存
+        renderQuestion();
+      });
+
+      renderQuestion();
+    })();
+  </script>
+
+
+
+</body></html>

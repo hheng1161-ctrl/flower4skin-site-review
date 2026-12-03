@@ -1,0 +1,140 @@
+/* DS-D2-024 B：響應式商品卡原型
+   獨立原型，不接入 14 條正式路由；未新增購物車或站內結帳。 */
+
+:root{
+  --pc-gap:16px;
+  --pc-img-cap:320px;      /* 400×400 素材的暫定顯示上限 */
+}
+
+.pc-main{ max-width:1280px; margin:0 auto; padding:40px 24px 72px; }
+
+/* 原型未載入 app.css，自行補上視覺隱藏樣式 */
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+.pc-head{ display:flex; flex-direction:column; gap:8px; margin-bottom:24px; }
+.pc-title{ font-family:"Crimson Pro","Noto Serif TC",serif; font-size:1.875rem; margin:0; color:var(--acs-forest); }
+.pc-sub{ color:var(--acs-muted); font-size:0.9375rem; line-height:1.8; margin:0; }
+
+/* ---- 工具列：搜尋流動、分類可切換 ---- */
+.pc-toolbar{
+  display:flex; flex-wrap:wrap; align-items:center; gap:12px;
+  padding:16px 0 20px; border-bottom:1px solid var(--acs-linen); margin-bottom:24px;
+}
+.pc-search{
+  flex:1 1 220px; min-width:0;            /* 流動寬度，不再有固定 w-72 */
+  display:flex; align-items:center; gap:8px;
+  background:#fff; border:1px solid var(--acs-linen); border-radius:999px;
+  padding:0 16px; min-height:48px;
+}
+.pc-search:focus-within{ outline:2px solid var(--acs-forest); outline-offset:2px; }
+.pc-search__icon{ font-size:1.125rem; color:var(--acs-muted); flex:0 0 auto; }
+.pc-search input{
+  flex:1 1 auto; min-width:0; border:0; background:none; font:inherit;
+  font-size:0.9375rem; color:var(--acs-forest); padding:10px 0;
+}
+.pc-search input:focus{ outline:none; }
+.pc-clear{
+  flex:0 0 auto; width:32px; height:32px; border-radius:50%; border:0;
+  background:var(--acs-linen); color:var(--acs-forest); cursor:pointer;
+  display:none; align-items:center; justify-content:center; font-size:0.875rem;
+}
+.pc-clear.is-on{ display:inline-flex; }
+
+.pc-filters{ display:flex; flex-wrap:wrap; gap:8px; }
+.pc-filter{
+  min-height:48px; padding:0 18px; border-radius:999px;
+  border:1px solid var(--acs-linen); background:#fff; color:var(--acs-muted);
+  font:inherit; font-size:0.875rem; cursor:pointer;
+  display:inline-flex; align-items:center;
+}
+.pc-filter[aria-pressed="true"]{
+  background:var(--acs-forest); border-color:var(--acs-forest); color:var(--acs-ivory);
+}
+.pc-filter:focus-visible{ outline:2px solid var(--acs-forest); outline-offset:2px; }
+
+.pc-count{ margin-left:auto; font-size:0.8125rem; color:var(--acs-muted); }
+
+/* ---- 商品格：手機雙欄、桌機三欄 ---- */
+.pc-grid{
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--pc-gap);
+}
+@media (min-width:1024px){
+  :root{ --pc-gap:24px; }
+  .pc-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+
+/* DS-D2-025 PC-R01：作者樣式的 display:flex 會蓋掉 [hidden] 的 UA display:none，
+   必須用屬性選擇器提高特異度，否則被過濾的卡片仍會顯示、也仍在 Tab 順序與無障礙樹中。 */
+.pc-card[hidden]{ display:none; }
+
+.pc-card{
+  display:flex; flex-direction:column; gap:0;
+  background:#fff; border:1px solid var(--acs-linen); border-radius:12px;
+  overflow:hidden; min-width:0;
+}
+.pc-card__media{
+  /* 1:1 容器；圖片由 E-6 元件負責，上限 320px */
+  background:#EAEFE8;
+}
+.pc-card__media .acs-media{
+  max-width:min(100%, var(--pc-img-cap));
+  margin:0 auto;
+  border-radius:0;
+}
+/* 400×400 小圖套 320px 暫定上限；高解析素材不套上限，改由容器與 object-fit 保證不裁切 */
+.pc-card__media[data-density="high"] .acs-media{ max-width:100%; }
+.pc-card__body{ flex:1 1 auto; padding:14px 14px 16px; display:flex; flex-direction:column; gap:6px; min-width:0; }
+.pc-card__cat{
+  font-size:0.75rem; letter-spacing:.06em; color:var(--acs-muted);
+}
+.pc-card__name{
+  margin:0; font-family:"Crimson Pro","Noto Serif TC",serif;
+  font-size:1.0625rem; line-height:1.45; color:var(--acs-forest);
+  /* 長名稱自然折行，不撐破卡片 */
+  overflow-wrap:anywhere; word-break:break-word;
+}
+.pc-card__latin{
+  margin:0; font-size:0.75rem; color:var(--acs-muted); font-style:italic;
+  line-height:1.5; overflow-wrap:anywhere;
+}
+.pc-card__badge{
+  align-self:flex-start; font-size:0.6875rem; letter-spacing:.04em;
+  padding:3px 8px; border-radius:999px;
+  background:var(--acs-sage); color:var(--acs-forest);
+}
+.pc-card__link{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:48px; padding:0 16px; border-radius:999px;
+  border:1px solid var(--acs-forest); color:var(--acs-forest);
+  text-decoration:none; font-size:0.875rem;
+}
+.pc-card__link:hover{ background:var(--acs-forest); color:var(--acs-ivory); }
+/* 尚未建置詳情頁者：不提供會誤導的操作按鈕 */
+.pc-card__pending{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:48px; padding:0 16px; border-radius:999px;
+  border:1px dashed var(--acs-linen); color:var(--acs-muted); font-size:0.875rem;
+}
+.pc-card__link:focus-visible{ outline:2px solid var(--acs-forest); outline-offset:2px; }
+/* 按鈕一律貼齊卡片底部：只有最後一個子元素吃 margin-top:auto，
+   避免商品名稱長短不同時按鈕高度不齊（DS-D2-029）。 */
+.pc-card__body > :last-child{ margin-top:auto; }
+
+/* ---- 空狀態 ---- */
+.pc-empty{
+  grid-column:1 / -1; display:none; flex-direction:column; align-items:center;
+  gap:10px; padding:56px 20px; text-align:center;
+  border:1px dashed var(--acs-linen); border-radius:12px; background:#fff;
+}
+.pc-empty.is-on{ display:flex; }
+.pc-empty__title{ margin:0; font-size:1.125rem; color:var(--acs-forest); }
+.pc-empty__desc{ margin:0; font-size:0.875rem; color:var(--acs-muted); line-height:1.7; }
+
+.pc-test-note{
+  margin-top:28px; padding:14px 16px; border:1px dashed var(--acs-linen);
+  border-radius:12px; font-size:0.8125rem; color:var(--acs-muted); background:#fff; line-height:1.7;
+}
+.pc-test-note strong{ color:var(--acs-forest); }

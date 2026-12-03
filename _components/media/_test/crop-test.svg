@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" preserveAspectRatio="none">
+  <rect width="800" height="600" fill="#F4F1EA"/>
+  <g fill="#E7E1D4">
+    <rect x="0" y="0" width="40" height="40"/><rect x="80" y="0" width="40" height="40"/>
+    <rect x="160" y="0" width="40" height="40"/><rect x="240" y="0" width="40" height="40"/>
+    <rect x="40" y="40" width="40" height="40"/><rect x="120" y="40" width="40" height="40"/>
+    <rect x="200" y="40" width="40" height="40"/><rect x="280" y="40" width="40" height="40"/>
+  </g>
+  <g stroke="#C86A4A" stroke-width="2" fill="none" stroke-dasharray="10 6">
+    <rect x="60" y="60" width="680" height="480"/>
+    <rect x="120" y="120" width="560" height="360"/>
+  </g>
+  <g stroke="#7A8C76" stroke-width="1.5">
+    <path d="M400 60 v480 M60 300 h680"/>
+  </g>
+  <circle cx="400" cy="300" r="30" stroke="#2E4736" stroke-width="2" fill="none"/>
+  <text x="400" y="306" text-anchor="middle" font-family="monospace" font-size="16" fill="#2E4736">800×600</text>
+  <text x="400" y="182" text-anchor="middle" font-family="monospace" font-size="14" fill="#8A7A62">SAFE 4:3</text>
+  <text x="400" y="470" text-anchor="middle" font-family="monospace" font-size="14" fill="#C86A4A">SAFE 3:2 / 16:9</text>
+</svg>

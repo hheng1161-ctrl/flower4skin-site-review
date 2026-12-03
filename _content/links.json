@@ -1,0 +1,91 @@
+{
+  "_note": "DS-D2-025 對外連結單一來源。status 意義：approved=已核准可用；pending-approval=候選、未經公司核准；pending-company=等公司提供；needs-url-state=路由存在但分類需 URL 參數；internal=站內路由。未核准者不得在正式站呈現為可用入口。",
+  "_updatedBy": "DS-D2-029",
+  "shop": {
+    "url": "https://www.ifher31.com/zh_tw/FrontendPrivateEcProduct/Index/categoryId/5303/corporation/tc53933",
+    "status": "approved",
+    "source": "公司確認（恒煦 2026-12-03）＋大愛夏 DS-D2-029 §二 指定品牌專區",
+    "note": "全站「前往商城」統一連至 5303 花草植萃品牌專區（非三品牌共用首頁）。已知差異：品牌專區分兩頁呈現，複方精油列於第 2 頁。"
+  },
+  "productCategory": {
+    "url": "products/index.html",
+    "status": "needs-url-state",
+    "note": "商品頁的分類切換目前只有 JS 狀態，沒有 URL 參數，無法直接把使用者帶到某一分類。需要先實作 ?cat= 或 /products/single/ 之類的可分享狀態。"
+  },
+  "social": {
+    "instagram": {
+      "url": null,
+      "status": "pending-company",
+      "note": "現行站上為 #top 佔位"
+    },
+    "facebook": {
+      "url": null,
+      "status": "pending-company",
+      "note": "現行站上為 #top 佔位"
+    },
+    "line": {
+      "url": null,
+      "status": "pending-company",
+      "note": "現行站上為 #top 佔位"
+    }
+  },
+  "contact": {
+    "email": {
+      "url": "mailto:ifher31@gmail.com",
+      "status": "approved"
+    }
+  },
+  "internal": {
+    "home": {
+      "url": "index.html",
+      "status": "internal"
+    },
+    "scent": {
+      "url": "scent/index.html",
+      "status": "internal"
+    },
+    "boardgame": {
+      "url": "board-game/index.html",
+      "status": "internal"
+    },
+    "about": {
+      "url": "about/index.html",
+      "status": "internal"
+    },
+    "faq": {
+      "url": "faq/index.html",
+      "status": "internal"
+    },
+    "journal": {
+      "url": "journal/index.html",
+      "status": "internal"
+    },
+    "privacy": {
+      "url": "privacy/index.html",
+      "status": "internal"
+    },
+    "terms": {
+      "url": "terms/index.html",
+      "status": "internal"
+    },
+    "productDetailLavender": {
+      "url": "products/lavender/index.html",
+      "status": "internal"
+    }
+  },
+  "productDetailMissing": {
+    "status": "pending-company",
+    "note": "六項商品中僅『真正薰衣草單方精油』有詳情頁；其餘五項不得連回商品列表假裝成詳情入口。"
+  },
+  "_routing": "url 一律為站台根目錄相對路徑；頁面以 <meta name=acs-base> 宣告深度，由 _assets/js/links.js resolve() 解析，不再固定寫死 ../../",
+  "productDetailShop": {
+    "pattern": "https://www.ifher31.com/zh_tw/FrontendPrivateEcProduct/ProductDetail/id/{id}/corporation/tc53933",
+    "status": "approved",
+    "note": "僅限狀態為 published 且商城頁存在、品名相符者才提供導購按鈕（DS-D2-029-ADD-01 §四.2、§四.6）"
+  },
+  "shopHomepage": {
+    "url": "https://www.ifher31.com/",
+    "status": "approved",
+    "note": "商城首頁（三品牌共用）。目前未作為官網主要入口，保留作為備援。"
+  }
+}

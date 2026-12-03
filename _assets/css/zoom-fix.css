@@ -1,0 +1,51 @@
+/* DS-D2-030-ADD-01：大字級（200% 文字放大）下的版面收合
+   原則：只用 rem 為單位的自動欄數，讓欄數隨文字大小改變；
+   不改品牌色彩、字體家族與既有間距語彙；不使用 overflow-x:hidden 遮掩。 */
+
+/* 商品卡格線：以 rem 為最小欄寬，文字放大時自動減少欄數 */
+#product-list,
+#pc-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)) !important;
+}
+
+/* 長英文品名／學名可折行 */
+#product-list .product-card h2,
+#product-list .product-card .font-mono,
+#pc-grid .pc-card__name,
+.pc-card__latin {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* 結果頁面板與其子元素不得撐破容器 */
+.acs-result-panel,
+.acs-result-panel > * {
+  min-width: 0;
+}
+.acs-result-panel * {
+  overflow-wrap: anywhere;
+}
+
+/* 按鈕在極窄或大字級下不得超出容器 */
+.acs-btn,
+#product-list .product-card a {
+  max-width: 100%;
+}
+
+/* 分類篩選列：文字放大時按鈕變寬，允許換行避免撐破 */
+.flex:has(> .filter-btn) { flex-wrap: wrap; }
+.flex:has(> .pc-filter) { flex-wrap: wrap; }
+/* 結果頁面板內的橫向排列同樣允許換行 */
+.acs-result-panel .flex,
+.acs-result-panel .inline-flex { flex-wrap: wrap; }
+
+/* 結果頁：任何子元素都不得超出面板寬度（大字級下的長字串） */
+.acs-result-panel * { max-width: 100%; }
+.acs-result-panel .grid { grid-template-columns: minmax(0, 1fr) !important; }
+
+/* 任何尺寸下，inline-flex 按鈕不得超出容器（大字級時尤其明顯） */
+.inline-flex { max-width: 100%; }
+/* 結果頁「瀏覽全部精油選品」等 CTA 在窄容器內收一級內距 */
+@supports selector(:has(*)) {
+  a.inline-flex:has(.material-symbols-outlined) { padding-inline: 1rem; }
+}

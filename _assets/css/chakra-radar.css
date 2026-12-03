@@ -1,0 +1,27 @@
+/* DS-D2-022 七脈輪雷達圖與結果面板
+   只處理本頁的圖表容器與窄螢幕可讀性，不動全站樣式。 */
+
+.acs-result-panel{ grid-column: span 5 / span 5; min-width: 0; }
+
+.acs-radar{ max-width: 340px; margin: 0 auto; min-width: 0; }
+.acs-radar__svg{ display: block; width: 100%; max-width: 100%; height: auto; }
+
+/* 七輪數值清單 */
+.acs-radar-list{ display: flex; flex-direction: column; gap: 6px; }
+.acs-radar-row{ display: flex; align-items: center; gap: 10px; }
+.acs-radar-row__name{ flex: 0 0 auto; width: 4.5em; }
+.acs-radar-row__bar{ flex: 1 1 auto; height: 6px; border-radius: 999px; background: rgba(216,231,211,.18); overflow: hidden; }
+.acs-radar-row__fill{ display: block; height: 100%; border-radius: 999px; }
+.acs-radar-row__val{ flex: 0 0 auto; width: 2.2em; text-align: right; }
+
+/* 結果面板在窄螢幕改為整列，避免圖表被 12 欄擠成無法閱讀的寬度 */
+@media (max-width: 900px){
+  .acs-result-panel{ grid-column: span 12 / span 12; }
+}
+
+/* 極窄螢幕：隱藏圖內軸標籤（名稱與數值由下方清單呈現），確保不與圖形重疊 */
+@media (max-width: 430px){
+  .acs-radar__label{ display: none; }
+  .acs-radar{ max-width: 100%; }
+  .acs-radar-row__name{ width: 4em; }
+}
