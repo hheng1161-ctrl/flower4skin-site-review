@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="_prototypes/rwd/header-footer.css">
 <link rel="stylesheet" href="_assets/css/rwd-fix.css">
 <link rel="stylesheet" href="_assets/css/zoom-fix.css">
+<link rel="stylesheet" href="_assets/css/ds-add01.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-sage-tint selection:text-deep-forest-green">
 
@@ -84,13 +85,13 @@
     <main id="main" id="top" class="flex-1">
 
       <!-- 2. Hero Section -->
-      <section class="relative w-full overflow-hidden bg-deep-forest-green">
-        <div class="relative min-h-[760px] w-full flex items-end">
+      <section data-hero class="relative w-full overflow-hidden bg-deep-forest-green">
+        <div data-hero-stage class="relative min-h-[760px] w-full flex items-end">
           <img src="_assets/img/scene/life/F4S-LIFE-04-Living-v01.webp" alt="情境示意圖：陽光灑落的現代居家空間與自然植萃精油瓶" data-scene="ai-illustration" class="absolute inset-0 w-full h-full object-cover">
-          <div class="absolute inset-0 bg-gradient-to-tr from-deep-forest-green/95 via-deep-forest-green/70 to-deep-forest-green/20"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-deep-forest-green/95 via-deep-forest-green/60 to-deep-forest-green/10"></div>
 
           <div class="relative z-10 w-full max-w-[1280px] mx-auto px-10 py-20">
-            <div class="max-w-4xl flex flex-col gap-gutter-lg">
+            <div class="hero-copy max-w-4xl flex flex-col gap-gutter-lg">
               <div class="flex items-center gap-gutter-sm">
                 <span class="w-2 h-2 rounded-full bg-rose-pink" aria-hidden="true"></span>
                 <p class="font-display italic text-title-lg text-warm-ivory tracking-wide" data-design-text-token="title-lg">
@@ -108,12 +109,12 @@
 
               <div class="flex flex-wrap items-center gap-gutter-md pt-2">
                 <!-- COMPONENT: button-primary -->
-                <a href="#collections" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-7 py-3.5 rounded-full bg-warm-ivory text-deep-forest-green font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-natural-linen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-ivory">
+                <a href="products/index.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-7 py-3.5 rounded-full bg-warm-ivory text-deep-forest-green font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-natural-linen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-ivory">
                   <span data-design-text-token="label-lg">探索精油系列</span>
                 </a>
 
                 <!-- COMPONENT: button-secondary -->
-                <a href="#scent-discovery" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-7 py-3.5 rounded-full border border-warm-ivory text-warm-ivory bg-deep-forest-green/50 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-warm-ivory hover:text-deep-forest-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-ivory">
+                <a href="scent/quiz/index.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-7 py-3.5 rounded-full border border-warm-ivory text-warm-ivory bg-deep-forest-green/50 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-warm-ivory hover:text-deep-forest-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-ivory">
                   <span data-design-text-token="label-lg">尋找我的香氣</span>
                 </a>
               </div>
@@ -139,9 +140,9 @@
 
           <div class="grid grid-cols-3 gap-gutter-xl items-stretch">
             <!-- Category 1: Single Essential Oils -->
-            <a href="#featured-products" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface-container-low rounded-sm border border-light-outline-variant overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-light-primary">
-              <div class="aspect-[3/4] overflow-hidden bg-light-surface-container">
-                <img src="_assets/img/scene/life/F4S-LIFE-02-Scent-v02.webp" alt="情境示意圖：單方精油 — 岩石與尤加利葉旁的琥珀色玻璃精油瓶" data-scene="ai-illustration" class="w-full h-full object-cover transition-transform duration-image-glide ease-image-glide group-hover:scale-105">
+            <a href="products/index.html?cat=single" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface-container-low rounded-sm border border-light-outline-variant overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-light-primary">
+              <div class="aspect-[3/2] overflow-hidden bg-light-surface-container">
+                <img src="_assets/img/scene/hero-lavender.webp" alt="真正薰衣草精油瓶與薰衣草植物插畫（品牌美術合成素材）" data-art="product-composite" class="w-full h-full object-cover object-[50%_68%] transition-transform duration-image-glide ease-image-glide group-hover:scale-105">
               </div>
               <div class="p-8 flex flex-col gap-gutter-sm flex-1 justify-between">
                 <div class="flex flex-col gap-gutter-xs">
@@ -159,9 +160,9 @@
             </a>
 
             <!-- Category 2: Essential Oil Blends -->
-            <a href="#featured-products" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface-container-low rounded-sm border border-light-outline-variant overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-light-primary">
-              <div class="aspect-[3/4] overflow-hidden bg-light-surface-container">
-                <img src="_assets/img/scene/life/F4S-LIFE-12-Diffuser-v01.webp" alt="情境示意圖：複方精油 — 自然亞麻布與溫潤木盤上的複方精油瓶" data-scene="ai-illustration" class="w-full h-full object-cover transition-transform duration-image-glide ease-image-glide group-hover:scale-105">
+            <a href="products/index.html?cat=blend" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface-container-low rounded-sm border border-light-outline-variant overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-light-primary">
+              <div class="aspect-[3/2] overflow-hidden bg-light-surface-container">
+                <img src="_assets/img/scene/hero-neroli.webp" alt="橙花複方精油瓶與橙花植物插畫（品牌美術合成素材）" data-art="product-composite" class="w-full h-full object-cover object-[50%_68%] transition-transform duration-image-glide ease-image-glide group-hover:scale-105">
               </div>
               <div class="p-8 flex flex-col gap-gutter-sm flex-1 justify-between">
                 <div class="flex flex-col gap-gutter-xs">
@@ -179,9 +180,15 @@
             </a>
 
             <!-- Category 3: Chakra Essential Oils -->
-            <a href="#featured-products" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface-container-low rounded-sm border border-light-outline-variant overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-light-primary">
-              <div class="aspect-[3/4] overflow-hidden bg-light-surface-container">
-                <img src="_assets/img/scene/hero-teatree.webp" alt="七脈輪精油 — 溫潤溪石與霧面擴香石旁的脈輪精油" class="w-full h-full object-cover transition-transform duration-image-glide ease-image-glide group-hover:scale-105">
+            <a href="products/index.html?cat=chakra" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface-container-low rounded-sm border border-light-outline-variant overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-light-primary">
+              <div class="aspect-[3/2] overflow-hidden bg-light-surface-container chakra-row">
+                  <img src="_assets/img/products/84601.png" alt="海底輪能量複方精油瓶" loading="lazy" decoding="async" class="chakra-row__bottle">
+                  <img src="_assets/img/products/84600.png" alt="生殖輪能量複方精油瓶" loading="lazy" decoding="async" class="chakra-row__bottle">
+                  <img src="_assets/img/products/84593.png" alt="太陽輪能量複方精油瓶" loading="lazy" decoding="async" class="chakra-row__bottle">
+                  <img src="_assets/img/products/84592.png" alt="心輪能量複方精油瓶" loading="lazy" decoding="async" class="chakra-row__bottle">
+                  <img src="_assets/img/products/84588.png" alt="喉輪能量複方精油瓶" loading="lazy" decoding="async" class="chakra-row__bottle">
+                  <img src="_assets/img/products/84580.png" alt="眉心輪能量複方精油瓶" loading="lazy" decoding="async" class="chakra-row__bottle">
+                  <img src="_assets/img/products/84578.png" alt="頂輪能量複方精油瓶" loading="lazy" decoding="async" class="chakra-row__bottle">
               </div>
               <div class="p-8 flex flex-col gap-gutter-sm flex-1 justify-between">
                 <div class="flex flex-col gap-gutter-xs">
@@ -209,123 +216,65 @@
               <span class="font-display italic text-title-md text-forest-muted" data-design-text-token="title-md">Curated Selection</span>
               <h2 class="font-display text-display-md text-light-on-surface" data-design-text-token="display-md">精選芳香選品</h2>
             </div>
-            <a href="#featured-products" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary underline underline-offset-4 decoration-light-outline-variant hover:decoration-light-primary">
+            <a href="https://www.ifher31.com/zh_tw/FrontendPrivateEcProduct/Index/categoryId/5303/corporation/tc53933" rel="noopener" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary underline underline-offset-4 decoration-light-outline-variant hover:decoration-light-primary">
               <span data-design-text-token="label-lg">前往線上商城瀏覽全系列</span>
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
             </a>
           </div>
 
-          <div class="grid grid-cols-4 gap-gutter-lg items-stretch">
-            <!-- Product 1 -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-light-surface rounded-sm border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
+          <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-product-id="64663" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-light-surface rounded-sm border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
               <div>
-                <div class="aspect-[3/4] overflow-hidden bg-light-surface-container">
-                  <img src="_assets/img/products/64663.png" alt="真正薰衣草單方精油 10 ml" class="w-full h-full object-cover transition-transform duration-image-glide ease-image-glide group-hover:scale-105">
+                <div class="aspect-square overflow-hidden bg-light-surface-container">
+                  <img src="_assets/img/scene/hero-lavender.webp" alt="真正薰衣草精油瓶與薰衣草植物插畫（品牌美術合成素材）" data-art="product-composite" class="w-full h-full object-cover transition-transform duration-image-glide ease-image-glide group-hover:scale-105">
                 </div>
                 <div class="p-6 flex flex-col gap-gutter-xs">
                   <span class="font-body text-label-sm text-forest-muted" data-design-text-token="label-sm">單方精油 · Single Oil</span>
-                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">真正薰衣草單方精油</h3>
+                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">真正薰衣草精油</h3>
                   <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10 ml</p>
                 </div>
               </div>
-              <footer class="acs-footer">
-  <div class="acs-footer__inner">
-    <div class="acs-footer__grid">
-      <div>
-        <img class="acs-footer__logo" src="_assets/img/brand/logo.png" alt="FLOWER 4SKIN 花草植萃">
-        <p class="acs-footer__desc">FLOWER 4SKIN 花草植萃<br>當代植萃香氣生活品牌，以純淨氣味陪伴每一段日常儀式。</p>
-      </div>
-      <div>
-        <p class="acs-footer__h">線上選品</p>
-        <ul class="acs-footer__list">
-          <li><a data-link="shop" href="https://www.ifher31.com/zh_tw/FrontendPrivateEcProduct/Index/categoryId/5303/corporation/tc53933" rel="noopener">前往商城</a></li>
-          <li><a href="products/index.html">精油選品</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="acs-footer__h">探索與學院</p>
-        <ul class="acs-footer__list">
-          <li><a href="scent/index.html">香氣探索</a></li>
-          <li><a href="journal/index.html">芳香生活誌</a></li>
-          <li><a href="board-game/index.html">森林芳療探索之旅</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="acs-footer__h">聯絡與社群</p>
-        <ul class="acs-footer__list">
-          <li><a href="mailto:ifher31@gmail.com">ifher31@gmail.com</a></li>
-          <li><a href="https://www.facebook.com/profile.php?id=100076472584875" rel="noopener">Facebook</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="acs-footer__bottom">
-      <span>© 2026 FLOWER 4SKIN 花草植萃 版權所有</span>
-      <span class="acs-footer__legal">
-        <a href="privacy/index.html">隱私權政策</a>
-        <a href="terms/index.html">服務條款</a>
-        <span>七脈輪香氣探索為文化生活風格體驗，非醫療診斷</span>
-      </span>
-    </div>
-  </div>
-</footer>
-
+              <div class="px-6 pb-6 pt-2">
+                <a href="products/lavender/index.html" class="inline-flex items-center justify-center w-full px-5 py-2.5 rounded-full border border-light-primary text-light-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary hover:text-light-on-primary">
+                  <span data-design-text-token="label-lg">查看商品詳情</span>
+                </a>
+              </div>
             </article>
 
-            <!-- Product 2 -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-light-surface rounded-sm border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
+            <article data-product-id="65137" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-light-surface rounded-sm border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
               <div>
-                <div class="aspect-[3/4] overflow-hidden bg-light-surface-container">
-                  <img src="_assets/img/products/65136.png" alt="淨化複方精油 10ml" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-image-glide ease-image-glide group-hover:scale-105">
+                <div class="aspect-square overflow-hidden bg-light-surface-container">
+                  <img src="_assets/img/scene/hero-neroli.webp" alt="橙花複方精油瓶與橙花植物插畫（品牌美術合成素材）" data-art="product-composite" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-image-glide ease-image-glide group-hover:scale-105">
                 </div>
                 <div class="p-6 flex flex-col gap-gutter-xs">
                   <span class="font-body text-label-sm text-forest-muted" data-design-text-token="label-sm">複方精油 · Blend Oil</span>
-                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">淨化複方精油 10ml</h3>
-                  <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">15 ml</p>
-                </div>
-              </div>
-              <footer class="px-6 pb-6 pt-2">
-                <a href="#featured-products" class="inline-flex items-center justify-center w-full px-5 py-2.5 rounded-full border border-light-primary text-light-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary hover:text-light-on-primary">
-                  <span data-design-text-token="label-lg">查看商品詳情</span>
-                </a>
-              </footer>
-            </article>
-
-            <!-- Product 3 -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-light-surface rounded-sm border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
-              <div>
-                <div class="aspect-[3/4] overflow-hidden bg-light-surface-container">
-                  <img src="_assets/img/products/84592.png" alt="心輪能量複方精油 Anahata 10ml" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-image-glide ease-image-glide group-hover:scale-105">
-                </div>
-                <div class="p-6 flex flex-col gap-gutter-xs">
-                  <span class="font-body text-label-sm text-forest-muted" data-design-text-token="label-sm">七脈輪精油 · Chakra Oil</span>
-                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">心輪能量複方精油 Anahata 10ml</h3>
+                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">橙花複方精油</h3>
                   <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10 ml</p>
                 </div>
               </div>
-              <footer class="px-6 pb-6 pt-2">
-                <a href="#featured-products" class="inline-flex items-center justify-center w-full px-5 py-2.5 rounded-full border border-light-primary text-light-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary hover:text-light-on-primary">
-                  <span data-design-text-token="label-lg">查看商品詳情</span>
+              <div class="px-6 pb-6 pt-2">
+                <a href="https://www.ifher31.com/zh_tw/FrontendPrivateEcProduct/ProductDetail/id/65137/corporation/tc53933" class="inline-flex items-center justify-center w-full px-5 py-2.5 rounded-full border border-light-primary text-light-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary hover:text-light-on-primary">
+                  <span data-design-text-token="label-lg">查看商城商品</span>
                 </a>
-              </footer>
+              </div>
             </article>
 
-            <!-- Product 4 -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-light-surface rounded-sm border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
+            <article data-product-id="64674" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-light-surface rounded-sm border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
               <div>
-                <div class="aspect-[3/4] overflow-hidden bg-light-surface-container">
-                  <img src="_assets/img/products/64663.png" alt="真正薰衣草精油 10ml" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-image-glide ease-image-glide group-hover:scale-105">
+                <div class="aspect-square overflow-hidden bg-light-surface-container">
+                  <img src="_assets/img/scene/hero-teatree.webp" alt="茶樹精油瓶與茶樹植物插畫（品牌美術合成素材，低彩度版）" data-art="product-composite" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-image-glide ease-image-glide group-hover:scale-105">
                 </div>
                 <div class="p-6 flex flex-col gap-gutter-xs">
                   <span class="font-body text-label-sm text-forest-muted" data-design-text-token="label-sm">單方精油 · Single Oil</span>
-                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">真正薰衣草精油 10ml</h3>
+                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">茶樹精油</h3>
                   <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10 ml</p>
                 </div>
               </div>
-              <footer class="px-6 pb-6 pt-2">
-                <a href="#featured-products" class="inline-flex items-center justify-center w-full px-5 py-2.5 rounded-full border border-light-primary text-light-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary hover:text-light-on-primary">
-                  <span data-design-text-token="label-lg">查看商品詳情</span>
+              <div class="px-6 pb-6 pt-2">
+                <a href="https://www.ifher31.com/zh_tw/FrontendPrivateEcProduct/ProductDetail/id/64674/corporation/tc53933" class="inline-flex items-center justify-center w-full px-5 py-2.5 rounded-full border border-light-primary text-light-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary hover:text-light-on-primary">
+                  <span data-design-text-token="label-lg">查看商城商品</span>
                 </a>
-              </footer>
+              </div>
             </article>
           </div>
         </div>
@@ -408,7 +357,7 @@
 
               <div class="flex flex-wrap items-center gap-gutter-lg pt-2">
                 <!-- COMPONENT: button-primary -->
-                <a href="#scent-discovery" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-7 py-3.5 rounded-full bg-warm-ivory text-deep-forest-green font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-natural-linen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-ivory">
+                <a href="scent/quiz/index.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-7 py-3.5 rounded-full bg-warm-ivory text-deep-forest-green font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-natural-linen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-ivory">
                   <span data-design-text-token="label-lg">開始香氣探索</span>
                 </a>
               </div>
@@ -453,7 +402,7 @@
                 <span class="font-display italic text-title-md text-forest-muted" data-design-text-token="title-md">Botanical Journal &amp; Academy</span>
                 <h2 class="font-display text-display-md text-light-on-surface" data-design-text-token="display-md">芳香生活誌與芳香學院</h2>
               </div>
-              <a href="#journal-boardgame" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary underline underline-offset-4 decoration-light-outline-variant hover:decoration-light-primary">
+              <a href="journal/index.html" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary underline underline-offset-4 decoration-light-outline-variant hover:decoration-light-primary">
                 <span data-design-text-token="label-lg">閱讀所有生活誌文章</span>
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
               </a>
@@ -476,7 +425,7 @@
                     </p>
                   </div>
                   <div class="pt-4">
-                    <a href="#journal-boardgame" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary hover:underline underline-offset-4">
+                    <a href="journal/diffuser-safety/index.html" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary hover:underline underline-offset-4">
                       <span data-design-text-token="label-lg">閱讀專題</span>
                       <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
                     </a>
@@ -524,15 +473,8 @@
             <div class="grid grid-cols-12 gap-gutter-xl items-center">
               <!-- Official Product Photography Placeholder (Strictly Required) -->
               <div class="col-span-6">
-                <div class="aspect-[4/3] w-full rounded-sm border border-dashed border-forest-muted bg-warm-ivory/80 flex flex-col items-center justify-center p-8 text-center gap-gutter-sm">
-                  <span class="material-symbols-outlined text-[40px] text-forest-muted" aria-hidden="true">photo_camera</span>
-                  <span class="font-body text-title-md text-deep-forest-green" data-design-text-token="title-md">官方桌遊產品攝影預留區</span>
-                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
-                    IMAGE PLACEHOLDER · 專利字號 M631508
-                  </span>
-                  <p class="font-body text-body-sm text-light-on-surface-variant max-w-xs text-pretty" data-design-text-token="body-sm">
-                    待官方正式產品攝影素材提供後替換此區塊影像
-                  </p>
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-sm border border-linen-border bg-warm-ivory">
+                  <img src="_assets/img/scene/boardgame.webp" alt="森林芳療探索之旅專利桌遊品牌視覺（D2-ASSET-06-A）" data-art="product-composite" loading="lazy" decoding="async" class="w-full h-full object-cover">
                 </div>
               </div>
 
@@ -554,7 +496,7 @@
                 </p>
 
                 <div class="flex flex-wrap items-center gap-gutter-md pt-2">
-                  <a href="#about" class="inline-flex items-center justify-center gap-gutter-sm px-7 py-3.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-forest-tint">
+                  <a href="board-game/index.html" class="inline-flex items-center justify-center gap-gutter-sm px-7 py-3.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-forest-tint">
                     <span data-design-text-token="label-lg">了解桌遊與課程合作</span>
                     <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
                   </a>
@@ -599,7 +541,7 @@
 
             <div class="col-span-6">
               <div class="aspect-[4/3] overflow-hidden rounded-sm border border-light-outline-variant bg-light-surface-container">
-                <img src="_assets/img/scene/hero-lavender.webp" alt="FLOWER 4SKIN 花草植萃現代植萃展示空間" class="w-full h-full object-cover">
+                <img src="_assets/img/scene/hero-lavender.webp" alt="真正薰衣草精油瓶與薰衣草植物插畫（品牌美術合成素材，非公司實景）" data-art="product-composite" class="w-full h-full object-cover">
               </div>
             </div>
           </div>
@@ -608,68 +550,49 @@
 
     </main>
 
-    <!-- 10. Footer -->
-    <footer class="bg-deep-forest-green text-warm-ivory pt-20 pb-12">
-      <div class="max-w-[1280px] mx-auto px-10">
-        <div class="grid grid-cols-12 gap-gutter-xl pb-14 border-b border-forest-tint">
-          <!-- Brand Column -->
-          <div class="col-span-4 flex flex-col items-start gap-gutter-md">
-            <div class="inline-flex items-center gap-gutter-sm bg-warm-ivory px-4 py-2 rounded-sm">
-              <span class="w-2.5 h-2.5 rounded-full bg-rose-pink" aria-hidden="true"></span>
-              <span class="font-display text-headline-md text-rose-pink" data-design-text-token="headline-md">FLOWER 4SKIN</span>
-            </div>
-            <p class="font-body text-body-md text-warm-ivory/85 max-w-sm text-pretty" data-design-text-token="body-md">
-              當代台灣植萃芳香生活品牌，以純淨氣味陪伴每一段日常儀式。
-            </p>
-            <p class="font-body text-body-sm text-sage-tint/90" data-design-text-token="body-sm">
-              FLOWER 4SKIN 花草植萃
-            </p>
-          </div>
-
-          <!-- Shopping Links -->
-          <div class="col-span-3 flex flex-col gap-gutter-sm">
-            <h3 class="font-body text-label-lg text-sage-tint mb-1" data-design-text-token="label-lg">線上選品</h3>
-            <a rel="noopener" href="https://www.ifher31.com/zh_tw/FrontendPrivateEcProduct/Index/categoryId/5303/corporation/tc53933" class="font-body text-body-md text-warm-ivory/85 hover:text-warm-ivory transition-colors" data-design-text-token="body-md">前往商城</a>
-            <a href="#collections" class="font-body text-body-md text-warm-ivory/85 hover:text-warm-ivory transition-colors" data-design-text-token="body-md">單方精油</a>
-            <a href="#collections" class="font-body text-body-md text-warm-ivory/85 hover:text-warm-ivory transition-colors" data-design-text-token="body-md">複方精油</a>
-            <a href="#collections" class="font-body text-body-md text-warm-ivory/85 hover:text-warm-ivory transition-colors" data-design-text-token="body-md">七脈輪精油</a>
-          </div>
-
-          <!-- Experience & Academy -->
-          <div class="col-span-2 flex flex-col gap-gutter-sm">
-            <h3 class="font-body text-label-lg text-sage-tint mb-1" data-design-text-token="label-lg">探索與學院</h3>
-            <a href="#scent-discovery" class="font-body text-body-md text-warm-ivory/85 hover:text-warm-ivory transition-colors" data-design-text-token="body-md">香氣探索</a>
-            <a href="#journal-boardgame" class="font-body text-body-md text-warm-ivory/85 hover:text-warm-ivory transition-colors" data-design-text-token="body-md">芳香生活誌</a>
-            <a href="#journal-boardgame" class="font-body text-body-md text-warm-ivory/85 hover:text-warm-ivory transition-colors" data-design-text-token="body-md">森林芳療探索之旅</a>
-            <a href="#about" class="font-body text-body-md text-warm-ivory/85 hover:text-warm-ivory transition-colors" data-design-text-token="body-md">花草植萃</a>
-          </div>
-
-          <!-- Contact & Social -->
-          <div class="col-span-3 flex flex-col gap-gutter-sm">
-            <h3 class="font-body text-label-lg text-sage-tint mb-1" data-design-text-token="label-lg">聯絡與社群</h3>
-            <p class="font-body text-body-md text-warm-ivory/85" data-design-text-token="body-md">ifher31@gmail.com</p>
-            <p class="font-body text-body-sm text-warm-ivory/75" data-design-text-token="body-sm">客服時間：週一至週五 09:30 – 18:00</p>
-            <div class="flex flex-wrap items-center gap-gutter-md pt-2">
-              <a href="#top" class="font-body text-label-lg text-warm-ivory/90 hover:text-sage-tint underline underline-offset-4" data-design-text-token="label-lg">Instagram</a>
-              <a href="#top" class="font-body text-label-lg text-warm-ivory/90 hover:text-sage-tint underline underline-offset-4" data-design-text-token="label-lg">Facebook</a>
-              <a href="#top" class="font-body text-label-lg text-warm-ivory/90 hover:text-sage-tint underline underline-offset-4" data-design-text-token="label-lg">LINE</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Legal & Disclaimers -->
-        <div class="pt-8 flex items-center justify-between gap-gutter-lg text-warm-ivory/75">
-          <p class="font-body text-body-sm" data-design-text-token="body-sm">
-            © 2026 FLOWER 4SKIN 花草植萃 版權所有
-          </p>
-          <div class="flex items-center gap-gutter-lg">
-            <span class="font-body text-body-sm" data-design-text-token="body-sm">隱私權政策</span>
-            <span class="font-body text-body-sm" data-design-text-token="body-sm">服務條款</span>
-            <span class="font-body text-body-sm" data-design-text-token="body-sm">七脈輪香氣探索為文化生活風格體驗，非醫療診斷</span>
-          </div>
-        </div>
+    <footer class="acs-footer">
+  <div class="acs-footer__inner">
+    <div class="acs-footer__grid">
+      <div>
+        <img class="acs-footer__logo" src="_assets/img/brand/logo.png" alt="FLOWER 4SKIN 花草植萃" loading="lazy" decoding="async">
+        <p class="acs-footer__desc">FLOWER 4SKIN 花草植萃<br>當代植萃香氣生活品牌，以純淨氣味陪伴每一段日常儀式。</p>
       </div>
-    </footer>
+      <div>
+        <p class="acs-footer__h">線上選品</p>
+        <ul class="acs-footer__list">
+          <li><a data-link="shop" href="https://www.ifher31.com/zh_tw/FrontendPrivateEcProduct/Index/categoryId/5303/corporation/tc53933" rel="noopener">前往商城</a></li>
+          <li><a href="products/index.html?cat=single">單方精油</a></li>
+          <li><a href="products/index.html?cat=blend">複方精油</a></li>
+          <li><a href="products/index.html?cat=chakra">七脈輪精油</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="acs-footer__h">探索與學院</p>
+        <ul class="acs-footer__list">
+          <li><a href="scent/index.html">香氣探索</a></li>
+          <li><a href="journal/index.html">芳香生活誌</a></li>
+          <li><a href="board-game/index.html">森林芳療探索之旅</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="acs-footer__h">聯絡與社群</p>
+        <ul class="acs-footer__list">
+          <li><a href="mailto:ifher31@gmail.com">ifher31@gmail.com</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=100076472584875" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="acs-footer__bottom">
+      <span>© 2026 FLOWER 4SKIN 花草植萃 版權所有</span>
+      <span class="acs-footer__legal">
+        <a href="privacy/index.html">隱私權政策</a>
+        <a href="terms/index.html">服務條款</a>
+        <span>七脈輪香氣探索為文化生活風格體驗，非醫療診斷</span>
+      </span>
+    </div>
+  </div>
+</footer>
+
 
   </div>
 

@@ -1,0 +1,65 @@
+/* DS-D2-031-ADD-01 首頁美術適配補強
+   ------------------------------------------------------------------
+   凍結版 _assets/css/app.css 是 Stitch 匯出的快照，已含 aspect-[3/4]／[16/9]／[4/3]，
+   但不含 aspect-[3/2]、aspect-square、object-contain 等本次新增的公用類別。
+   此檔只補首頁實際需要的部分，不更動凍結基準，也不改動其他頁面既有表現。 */
+
+/* 1) 本次新增的圖片框比例與填滿方式 */
+.aspect-\[3\/2\] { aspect-ratio: 3 / 2; }
+.aspect-square { aspect-ratio: 1 / 1; }
+.object-contain { object-fit: contain; }
+.object-\[50\%_68\%\] { object-position: 50% 68%; }
+
+/* 2) 手機：多欄格線改為單欄
+   量測依據：390px 下三大分類卡與精選商品卡仍為 3 欄，單卡僅 82–87px 寬，
+   導致按鈕文字折成 6 行、圖片幾乎不可辨識。 */
+@media (max-width: 767px) {
+  main .grid-cols-3 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 3) 主視覺：手機降低高度與標題級數
+   量測依據：390×844 下主視覺固定 760px（佔視窗 90%）、h1 為 56px 折 3 行。 */
+@media (max-width: 767px) {
+  [data-hero] [data-hero-stage] { min-height: 560px; }
+  [data-hero] h1 { font-size: 32px; line-height: 40px; }
+  [data-hero] .max-w-4xl { row-gap: 16px; }
+}
+
+
+/* 4) 七脈輪分類卡：七款真實瓶身等寬排列
+   凍結 CSS 不含 w-0／flex-1／gap-[1.5%] 等任意值公用類別，改以明確 class 指定。 */
+.chakra-row {
+  display: flex;
+  align-items: center;
+  gap: 1%;
+  padding: 6% 3%;
+}
+.chakra-row__bottle {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 0;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 5) 手機：精選商品標題列改為換行，避免「前往線上商城瀏覽全系列」在 320px 折成三行 */
+@media (max-width: 767px) {
+  #featured-products .items-end.justify-between { flex-wrap: wrap; }
+}
+
+/* 6) 主視覺文字區局部暗角
+   全幅遮罩降到 95/60/10（垂直）後，量測顯示手機版眉標 1.70:1、主標 2.15:1，
+   未達 WCAG AA 大字 3.0。因此全幅遮罩維持輕，僅在文字所在區域加深，
+   兼顧「畫面明亮」與「文字可讀」，而非整體壓暗照片。 */
+[data-hero] .hero-copy { position: relative; isolation: isolate; }
+[data-hero] .hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: -46% -46% -46% -46%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(70% 70% at 42% 52%,
+    rgba(36, 61, 50, 0.86) 0%,
+    rgba(36, 61, 50, 0.56) 44%,
+    rgba(36, 61, 50, 0) 76%);
+}
