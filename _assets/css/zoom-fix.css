@@ -2,11 +2,7 @@
    原則：只用 rem 為單位的自動欄數，讓欄數隨文字大小改變；
    不改品牌色彩、字體家族與既有間距語彙；不使用 overflow-x:hidden 遮掩。 */
 
-/* 商品卡格線：以 rem 為最小欄寬，文字放大時自動減少欄數 */
-#product-list,
-#pc-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)) !important;
-}
+/* 商品卡格線：已改為斷點式欄數（見檔尾 CG-D2-002 §六） */
 
 /* 長英文品名／學名可折行 */
 #product-list .product-card h2,
@@ -48,4 +44,20 @@
 /* 結果頁「瀏覽全部精油選品」等 CTA 在窄容器內收一級內距 */
 @supports selector(:has(*)) {
   a.inline-flex:has(.material-symbols-outlined) { padding-inline: 1rem; }
+}
+
+/* ---- CG-D2-002 §六：商品列表響應式欄數 ----
+   原本 18rem（288px）最小欄寬在 390px 手機只放得下 1 欄，且不受斷點控制。
+   改為明確斷點：桌機 3 欄、平板 2 欄、360–430 手機 2 欄、320 與大字級 1 欄。 */
+#product-list, #pc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+@media (max-width: 1023px) {
+  #product-list, #pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 767px) {
+  #product-list, #pc-grid { gap: 14px !important; }
+  #catalog-grid > div { padding-left: 16px; padding-right: 16px; }
+  .product-card a[href], .product-card .acs-btn { min-height: 48px; padding-left: 12px; padding-right: 12px; white-space: nowrap; }
+}
+@media (max-width: 340px) {
+  #product-list, #pc-grid { grid-template-columns: minmax(0, 1fr) !important; }
 }
