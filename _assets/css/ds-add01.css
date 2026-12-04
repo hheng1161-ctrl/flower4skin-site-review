@@ -63,3 +63,21 @@
     rgba(36, 61, 50, 0.56) 44%,
     rgba(36, 61, 50, 0) 76%);
 }
+
+/* 7) 四欄格線：桌遊「適合的體驗情境」與香氣探索「七脈輪意象」
+   凍結 CSS 的 grid-cols-4 沒有斷點，390px 下會擠成四欄直排文字。 */
+@media (max-width: 767px) {
+  main .grid-cols-4 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  main .grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* 8) 手機：麵包屑導覽改為整段不折行、段落之間換行
+   原本 390px 下每個片段自身折成兩行，看起來像亂碼。 */
+@media (max-width: 767px) {
+  nav[aria-label="麵包屑導覽"] { flex-wrap: wrap; row-gap: 4px; }
+  nav[aria-label="麵包屑導覽"] a,
+  nav[aria-label="麵包屑導覽"] span { white-space: nowrap; }
+}
