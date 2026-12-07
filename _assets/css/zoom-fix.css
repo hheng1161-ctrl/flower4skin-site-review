@@ -61,3 +61,9 @@
 @media (max-width: 340px) {
   #product-list, #pc-grid { grid-template-columns: minmax(0, 1fr) !important; }
 }
+
+/* CG-D2-002-ADD-01：手機雙欄下商品名稱級距
+   172px 卡片配 28px 標題會折成 3 行、與鄰卡不齊，降為 22px/30px。 */
+@media (max-width: 767px) {
+  .product-card h2 { font-size: 22px; line-height: 30px; }
+}
