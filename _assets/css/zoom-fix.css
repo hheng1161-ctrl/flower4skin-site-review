@@ -70,6 +70,4 @@
 
 /* CG-D2-002：商品詳情頁主圖在手機改 1:1
    原 3:4 直式在 390px 高 477px，把商品名推到首屏之外；素材為 1000x1000，1:1 無留白。 */
-@media (max-width: 767px) {
-  [data-product-hero] { aspect-ratio: 1 / 1 !important; }
-}
+[data-product-hero] { aspect-ratio: 1 / 1 !important; }
